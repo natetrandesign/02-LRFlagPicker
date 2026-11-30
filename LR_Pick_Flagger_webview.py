@@ -201,46 +201,25 @@ _BRIDGE = r"""
             } else {
               clearInterval(poll);
               if (s.error) reject(new Error(s.error));
-              else resolve({ matched: s.matched || [], notFound: s.notFound || [] });
+              else resolve({ matched: s.matched || [], notFound: s.notFound || [],
+                             backupName: s.backupName });
             }
           } catch (e) { clearInterval(poll); reject(e); }
         }, 60);
       });
     };
 
-    // ── CSS: fill window ────────────────────────────────────────────────────
-    var fillStyle = document.createElement('style');
-    fillStyle.textContent =
-      '#root > div:first-child { padding: 0 !important; display: block !important; }' +
-      '#root > div:first-child > div:first-of-type {' +
-      '  width: 100% !important; height: 100vh !important;' +
-      '  border-radius: 0 !important; box-shadow: none !important; }';
-    document.head && document.head.appendChild(fillStyle);
-
-    // ── Wire traffic lights (React app) ────────────────────────────────────
-    var __dotAttempts = 0;
-    var __dotPoll = setInterval(function () {
-      __dotAttempts++;
-      var wired = 0;
-      document.querySelectorAll('[style]').forEach(function (el) {
-        if (el.__dotWired) { wired++; return; }
-        var bg = window.getComputedStyle(el).backgroundColor;
-        if (bg === 'rgb(255, 95, 87)') {
-          el.__dotWired = true; el.style.cursor = 'pointer'; el.style.webkitAppRegion = 'no-drag';
-          el.addEventListener('click', function (e) { e.stopPropagation(); window.pywebview.api.window_close(); });
-          wired++;
-        } else if (bg === 'rgb(254, 188, 46)') {
-          el.__dotWired = true; el.style.cursor = 'pointer'; el.style.webkitAppRegion = 'no-drag';
-          el.addEventListener('click', function (e) { e.stopPropagation(); window.pywebview.api.window_minimize(); });
-          wired++;
-        } else if (bg === 'rgb(40, 200, 64)') {
-          el.__dotWired = true; el.style.cursor = 'pointer'; el.style.webkitAppRegion = 'no-drag';
-          el.addEventListener('click', function (e) { e.stopPropagation(); window.pywebview.api.window_toggle_fullscreen(); });
-          wired++;
-        }
-      });
-      if (wired >= 3 || __dotAttempts > 75) clearInterval(__dotPoll);
-    }, 200);
+    // ── Window buttons: the UI renders <button data-lrpf-win="close|minimize|fullscreen">.
+    //    The UI fills the window itself when <html data-host="desktop">.
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-lrpf-win]');
+      if (!btn) return;
+      e.stopPropagation();
+      var action = btn.getAttribute('data-lrpf-win');
+      if (action === 'close') window.pywebview.api.window_close();
+      else if (action === 'minimize') window.pywebview.api.window_minimize();
+      else if (action === 'fullscreen') window.pywebview.api.window_toggle_fullscreen();
+    });
 
     // ── Sync history writes to Python ───────────────────────────────────────
     var _origSet = localStorage.setItem.bind(localStorage);
@@ -254,6 +233,10 @@ _BRIDGE = r"""
         } catch (e) {}
       }
     };
+
+    // Tell the UI the real backend is wired (it keeps Search / Flag disabled until then).
+    window.__lrpfHostReady = true;
+    window.dispatchEvent(new Event('lrpf:host-ready'));
 
   }); // end pywebviewready
 }());
@@ -344,7 +327,7 @@ def main():
         height=880,
         resizable=True,
         min_size=(580, 760),
-        background_color='#0e0e10',
+        background_color='#1a1a1a',  # matches the UI's --bg so launch doesn't flash
         frameless=True,
         easy_drag=True,
     )

@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core'; import { pathToFileURL } from 'node:url';
+const FILE = process.argv[2];
+if (!FILE) throw new Error('usage: node kbd.mjs <html-file>');
+const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+const p = await (await b.newContext({ viewport: { width: 640, height: 880 } })).newPage();
+await p.goto(pathToFileURL(FILE).href); await p.waitForSelector('textarea');
+await p.locator('textarea').fill('A_1_LR_Edit.jpg'); await p.locator('#folder').fill('Patel'); await p.keyboard.press('Enter');
+await p.getByText('2025-04-03 Patel Wedding', { exact: true }).waitFor();
+await p.keyboard.press('Meta+Enter'); const ran = await p.locator('[data-lrpf="run"]').isVisible();
+console.log(ran ? 'PASS' : 'FAIL', ' ⌘↩ starts run');
+await p.getByRole('button', { name: 'History' }).click();
+const inDrawer = await p.evaluate(() => document.activeElement?.getAttribute('aria-label'));
+console.log(inDrawer === 'Close history' ? 'PASS' : 'FAIL', ' focus moves into History', inDrawer);
+await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+const back = await p.evaluate(() => [document.querySelector('[data-lrpf=history]') === null, document.activeElement?.getAttribute('aria-label')]);
+console.log(back[0] && back[1] === 'History' ? 'PASS' : 'FAIL', ' Esc closes + focus returns', back);
+await b.close();

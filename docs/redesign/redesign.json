@@ -1,0 +1,137 @@
+{
+  "label": "redesign",
+  "scheme": "dark",
+  "file": "redesign.html",
+  "htmlBytes": 179551,
+  "date": "2026-11-28T05:29:39.723Z",
+  "startup": {
+    "readyMsMedian": 26.1,
+    "readyMsMin": 25.2,
+    "readyMsMax": 28.3,
+    "scriptMsMedian": 6.9,
+    "heapMBMedian": 2.7,
+    "runs": 10,
+    "cpuThrottle": 1
+  },
+  "startupCpu4x": {
+    "readyMsMedian": 104.8,
+    "readyMsMin": 103.7,
+    "readyMsMax": 109,
+    "scriptMsMedian": 30.2,
+    "heapMBMedian": 2.7,
+    "runs": 10,
+    "cpuThrottle": 4
+  },
+  "axe": {
+    "idle": {
+      "violations": 0,
+      "nodes": 0,
+      "seriousOrCritical": 0,
+      "rules": []
+    },
+    "folderPick": {
+      "violations": 0,
+      "nodes": 0,
+      "seriousOrCritical": 0,
+      "rules": []
+    },
+    "running": {
+      "violations": 0,
+      "nodes": 0,
+      "seriousOrCritical": 0,
+      "rules": []
+    },
+    "result": {
+      "violations": 0,
+      "nodes": 0,
+      "seriousOrCritical": 0,
+      "rules": []
+    },
+    "error": {
+      "violations": 0,
+      "nodes": 0,
+      "seriousOrCritical": 0,
+      "rules": []
+    },
+    "history": {
+      "violations": 0,
+      "nodes": 0,
+      "seriousOrCritical": 0,
+      "rules": []
+    }
+  },
+  "domIdle": {
+    "domNodes": 70,
+    "inlineStyledEls": 0,
+    "interactiveFocusable": 7,
+    "pointerNotKeyboardFocusable": 0,
+    "targetsUnder24px": 0,
+    "unnamedButtons": 0,
+    "textUnder11px": 0,
+    "textUnder12px": 3,
+    "minFontPx": 11,
+    "distinctFontSizes": 3,
+    "distinctColors": 12,
+    "distinctRadii": 3,
+    "liveRegions": 1
+  },
+  "focusIdle": {
+    "tabStops": 7,
+    "withoutVisibleFocus": 0,
+    "stops": [
+      {
+        "tag": "BUTTON",
+        "name": "Close window",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Minimize window",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Toggle full screen",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "History",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Choose File…",
+        "visible": true
+      },
+      {
+        "tag": "TEXTAREA",
+        "name": "DSC_4823_LR_Edit.jpg\nDSC_4825_LR_Edit.jp",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "Client, venue, or date — e.g. Tea Garden",
+        "visible": true
+      }
+    ]
+  },
+  "domResult": {
+    "domNodes": 77,
+    "inlineStyledEls": 0,
+    "interactiveFocusable": 8,
+    "pointerNotKeyboardFocusable": 0,
+    "targetsUnder24px": 0,
+    "unnamedButtons": 0,
+    "textUnder11px": 0,
+    "textUnder12px": 5,
+    "minFontPx": 11,
+    "distinctFontSizes": 4,
+    "distinctColors": 15,
+    "distinctRadii": 4,
+    "liveRegions": 1
+  },
+  "motion": {
+    "runningAnimationsWithReducedMotion": 0
+  }
+}
