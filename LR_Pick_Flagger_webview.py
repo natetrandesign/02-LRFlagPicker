@@ -11,7 +11,6 @@ Build: bash build_webview.sh
 import webview
 import sqlite3
 import os
-import re
 import sys
 import shutil
 import threading
@@ -23,13 +22,10 @@ from pathlib import Path
 # ── Catalog path ──────────────────────────────────────────────────────────────
 CATALOG = (
     "/Users/natha/Pictures/Lightroom Catalog-v13-v13-3/"
-    "Old Lightroom Catalogs/"
-    "Lightroom Catalog-v13-v13-3_2025-10-29 0911/"
     "Lightroom Catalog-v13-v13-3.lrcat"
 )
 
 HISTORY_FILE = Path.home() / ".lr_pick_flagger_history.json"
-
 
 # ── Python ↔ JS API ───────────────────────────────────────────────────────────
 
@@ -174,25 +170,15 @@ class Api:
 
 # ── HTML + bridge injection ───────────────────────────────────────────────────
 
-# This script is injected right after <body> in the standalone HTML.
-# window event listeners survive the bundler's document.documentElement.replaceWith(),
-# so the pywebviewready handler fires correctly after the new page is loaded.
 _BRIDGE = r"""
 <script id="__pywebview_bridge">
 (function () {
-  // Always seed localStorage with Python's history before React renders.
-  // This runs synchronously before DOMContentLoaded (the bundler), so
-  // loadHistory() will find our data when React mounts.
   var __hist = /*HISTORY_PLACEHOLDER*/[];
-  try {
-    localStorage.setItem('lr-pick-flagger:history', JSON.stringify(__hist));
-  } catch (e) {}
+  try { localStorage.setItem('lr-pick-flagger:history', JSON.stringify(__hist)); } catch (e) {}
 
-  // Override mock functions once pywebview injects its API.
-  // window listeners survive the bundler's replaceWith, so this fires correctly.
   window.addEventListener('pywebviewready', function () {
 
-    // ── Real folder search ──────────────────────────────────────────────────
+    // ── Real folder search (React app) ──────────────────────────────────────
     window.mockSearchFolders = async function (term) {
       var raw = await window.pywebview.api.search_folders(term);
       var result = JSON.parse(raw);
@@ -200,11 +186,9 @@ _BRIDGE = r"""
       return Array.isArray(result) ? result : [];
     };
 
-    // ── Real flag picks (polling pattern) ───────────────────────────────────
+    // ── Real flag picks (React app) ─────────────────────────────────────────
     window.mockFlagPicks = async function (filenames, folderId, _scenario, onProgress) {
-      await window.pywebview.api.start_flag_picks(
-        JSON.stringify(filenames), String(folderId)
-      );
+      await window.pywebview.api.start_flag_picks(JSON.stringify(filenames), String(folderId));
       return new Promise(function (resolve, reject) {
         var poll = setInterval(async function () {
           try {
@@ -212,93 +196,53 @@ _BRIDGE = r"""
             var s = JSON.parse(raw);
             if (!s || !s.phase) return;
             if (!s.done_final) {
-              onProgress && onProgress({
-                phase: s.phase, pct: s.pct,
-                done: s.done || 0, total: s.total || filenames.length,
-              });
+              onProgress && onProgress({ phase: s.phase, pct: s.pct,
+                done: s.done || 0, total: s.total || filenames.length });
             } else {
               clearInterval(poll);
               if (s.error) reject(new Error(s.error));
-              else resolve({ matched: s.matched || [], notFound: s.notFound || [] });
+              else resolve({ matched: s.matched || [], notFound: s.notFound || [],
+                             backupName: s.backupName });
             }
           } catch (e) { clearInterval(poll); reject(e); }
         }, 60);
       });
     };
 
-    // ── Fill window — remove outer padding so card fills the frameless window ─
-    // React centers the card in a flex container with padding:40, creating dark
-    // borders. Use !important to override inline styles so the card fills 100%.
-    var __fill = document.createElement('style');
-    __fill.textContent =
-      '#root > div:first-child { padding: 0 !important; display: block !important; }' +
-      '#root > div:first-child > div:first-of-type { width: 100% !important; height: 100vh !important; border-radius: 0 !important; box-shadow: none !important; }';
-    document.head && document.head.appendChild(__fill);
-
-    // ── Wire HTML traffic lights to native window actions ───────────────────
-    // React renders dot() as div with inline style background: #ff5f57 etc.
-    // Poll every 200ms (up to 15s) because React may still be loading when
-    // pywebviewready fires. getComputedStyle().backgroundColor is reliable.
-    var __dotAttempts = 0;
-    var __dotPoll = setInterval(function () {
-      __dotAttempts++;
-      var wired = 0;
-      document.querySelectorAll('[style]').forEach(function (el) {
-        if (el.__dotWired) { wired++; return; }
-        var bg = window.getComputedStyle(el).backgroundColor;
-        if (bg === 'rgb(255, 95, 87)') {
-          el.__dotWired = true;
-          el.style.cursor = 'pointer';
-          el.style.webkitAppRegion = 'no-drag';
-          el.addEventListener('click', function (e) {
-            e.stopPropagation();
-            window.pywebview.api.window_close();
-          });
-          wired++;
-        } else if (bg === 'rgb(254, 188, 46)') {
-          el.__dotWired = true;
-          el.style.cursor = 'pointer';
-          el.style.webkitAppRegion = 'no-drag';
-          el.addEventListener('click', function (e) {
-            e.stopPropagation();
-            window.pywebview.api.window_minimize();
-          });
-          wired++;
-        } else if (bg === 'rgb(40, 200, 64)') {
-          el.__dotWired = true;
-          el.style.cursor = 'pointer';
-          el.style.webkitAppRegion = 'no-drag';
-          el.addEventListener('click', function (e) {
-            e.stopPropagation();
-            window.pywebview.api.window_toggle_fullscreen();
-          });
-          wired++;
-        }
-      });
-      if (wired >= 3 || __dotAttempts > 75) clearInterval(__dotPoll);
-    }, 200);
+    // ── Window buttons: the UI renders <button data-lrpf-win="close|minimize|fullscreen">.
+    //    The UI fills the window itself when <html data-host="desktop">.
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-lrpf-win]');
+      if (!btn) return;
+      e.stopPropagation();
+      var action = btn.getAttribute('data-lrpf-win');
+      if (action === 'close') window.pywebview.api.window_close();
+      else if (action === 'minimize') window.pywebview.api.window_minimize();
+      else if (action === 'fullscreen') window.pywebview.api.window_toggle_fullscreen();
+    });
 
     // ── Sync history writes to Python ───────────────────────────────────────
-    // Intercept localStorage so every history change is mirrored to disk.
     var _origSet = localStorage.setItem.bind(localStorage);
     localStorage.setItem = function (key, value) {
       _origSet(key, value);
       if (key === 'lr-pick-flagger:history') {
         try {
           var arr = JSON.parse(value);
-          // Only sync on real runs or when the user clears history.
-          var hasReal = arr.some(function (r) {
-            return r && r.id && String(r.id).indexOf('run-') === 0;
-          });
-          if (arr.length === 0 || hasReal)
-            window.pywebview.api.save_history(value).catch(function () {});
+          var hasReal = arr.some(function (r) { return r && r.id && String(r.id).indexOf('run-') === 0; });
+          if (arr.length === 0 || hasReal) window.pywebview.api.save_history(value).catch(function () {});
         } catch (e) {}
       }
     };
-  });
+
+    // Tell the UI the real backend is wired (it keeps Search / Flag disabled until then).
+    window.__lrpfHostReady = true;
+    window.dispatchEvent(new Event('lrpf:host-ready'));
+
+  }); // end pywebviewready
 }());
 </script>
 """
+
 
 
 def _resources_dir():
@@ -383,7 +327,7 @@ def main():
         height=880,
         resizable=True,
         min_size=(580, 760),
-        background_color='#0e0e10',
+        background_color='#1a1a1a',  # matches the UI's --bg so launch doesn't flash
         frameless=True,
         easy_drag=True,
     )

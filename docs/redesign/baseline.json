@@ -1,0 +1,552 @@
+{
+  "label": "baseline",
+  "scheme": "dark",
+  "file": "baseline.html",
+  "htmlBytes": 1351770,
+  "date": "2026-11-28T05:25:30.054Z",
+  "startup": {
+    "readyMsMedian": 257.2,
+    "readyMsMin": 254.9,
+    "readyMsMax": 285.3,
+    "scriptMsMedian": 68.8,
+    "heapMBMedian": 10.6,
+    "runs": 10,
+    "cpuThrottle": 1
+  },
+  "startupCpu4x": {
+    "readyMsMedian": 1008.8,
+    "readyMsMin": 993.8,
+    "readyMsMax": 1014.9,
+    "scriptMsMedian": 283.8,
+    "heapMBMedian": 10.5,
+    "runs": 10,
+    "cpuThrottle": 4
+  },
+  "axe": {
+    "idle": {
+      "violations": 4,
+      "nodes": 12,
+      "seriousOrCritical": 2,
+      "rules": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "targets": [
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Element has insufficient color contrast of 2.87 (foreground color: #69696e, background color: #232325, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(5)",
+              "Element has insufficient color contrast of 2.89 (foreground color: #646469, background color: #1c1c1e, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Document does not have a main landmark"
+            ]
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Page must have a level-one heading"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 8,
+          "targets": [
+            [
+              "#root > div > div > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "#root > div > div > div:nth-child(2) > div > div:nth-child(1) > div > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "#root > div > div > div:nth-child(2) > div > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(3) > div:nth-child(1)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "input",
+              "Some page content is not contained by landmarks"
+            ]
+          ]
+        }
+      ]
+    },
+    "folderPick": {
+      "violations": 4,
+      "nodes": 15,
+      "seriousOrCritical": 2,
+      "rules": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "targets": [
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Element has insufficient color contrast of 3.95 (foreground color: #0a84ff, background color: #192b3e, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(5)",
+              "Element has insufficient color contrast of 2.89 (foreground color: #646469, background color: #1c1c1e, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Document does not have a main landmark"
+            ]
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Page must have a level-one heading"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 11,
+          "targets": [
+            [
+              "#root > div > div > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "#root > div > div > div:nth-child(2) > div > div:nth-child(1) > div > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ]
+          ]
+        }
+      ]
+    },
+    "running": {
+      "violations": 4,
+      "nodes": 19,
+      "seriousOrCritical": 4,
+      "rules": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 4,
+          "targets": [
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Element has insufficient color contrast of 3.95 (foreground color: #0a84ff, background color: #192b3e, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+              "Element has insufficient color contrast of 3.64 (foreground color: #ffffff, background color: #0a84ff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Element has insufficient color contrast of 3.04 (foreground color: #daedff, background color: #0a84ff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(4) > div:nth-child(3)",
+              "Element has insufficient color contrast of 2.82 (foreground color: #6e6e72, background color: #2a2a2c, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Document does not have a main landmark"
+            ]
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Page must have a level-one heading"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 13,
+          "targets": [
+            [
+              "#root > div > div > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "#root > div > div > div:nth-child(2) > div > div:nth-child(1) > div > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ]
+          ]
+        }
+      ]
+    },
+    "result": {
+      "violations": 4,
+      "nodes": 20,
+      "seriousOrCritical": 5,
+      "rules": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 5,
+          "targets": [
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Element has insufficient color contrast of 3.95 (foreground color: #0a84ff, background color: #192b3e, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+              "Element has insufficient color contrast of 3.64 (foreground color: #ffffff, background color: #0a84ff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Element has insufficient color contrast of 3.04 (foreground color: #daedff, background color: #0a84ff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "button:nth-child(1) > span:nth-child(3)",
+              "Element has insufficient color contrast of 2.87 (foreground color: #69696e, background color: #232325, font size: 7.9pt (10.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(4) > button",
+              "Element has insufficient color contrast of 3.64 (foreground color: #ffffff, background color: #0a84ff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Document does not have a main landmark"
+            ]
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Page must have a level-one heading"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 13,
+          "targets": [
+            [
+              "#root > div > div > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "#root > div > div > div:nth-child(2) > div > div:nth-child(1) > div > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ]
+          ]
+        }
+      ]
+    },
+    "error": {
+      "violations": 5,
+      "nodes": 18,
+      "seriousOrCritical": 5,
+      "rules": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "targets": [
+            [
+              "div:nth-child(4) > button",
+              "Element does not have inner text that is visible to screen readers"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 4,
+          "targets": [
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Element has insufficient color contrast of 3.95 (foreground color: #0a84ff, background color: #192b3e, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+              "Element has insufficient color contrast of 3.64 (foreground color: #ffffff, background color: #0a84ff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Element has insufficient color contrast of 3.04 (foreground color: #daedff, background color: #0a84ff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(4) > div:nth-child(2) > div:nth-child(1)",
+              "Element has insufficient color contrast of 4.23 (foreground color: #ff453a, background color: #3e2222, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Document does not have a main landmark"
+            ]
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            [
+              "html",
+              "Page must have a level-one heading"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 11,
+          "targets": [
+            [
+              "#root > div > div > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "#root > div > div > div:nth-child(2) > div > div:nth-child(1) > div > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div > div:nth-child(2) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ]
+          ]
+        }
+      ]
+    },
+    "history": {
+      "violations": 3,
+      "nodes": 19,
+      "seriousOrCritical": 6,
+      "rules": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 5,
+          "targets": [
+            [
+              "#root > div > div > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3)",
+              "Element has insufficient color contrast of 2.89 (foreground color: #646469, background color: #1c1c1e, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(3) > div > div:nth-child(1) > div > div:nth-child(1)",
+              "Element has insufficient color contrast of 2.82 (foreground color: #6e6e72, background color: #2a2a2c, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "button:nth-child(1) > span:nth-child(3)",
+              "Element has insufficient color contrast of 2.87 (foreground color: #69696e, background color: #232325, font size: 7.9pt (10.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "div:nth-child(4) > div > div:nth-child(1)",
+              "Element has insufficient color contrast of 2.82 (foreground color: #6e6e72, background color: #2a2a2c, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ],
+            [
+              "button:nth-child(3)",
+              "Element has insufficient color contrast of 3.64 (foreground color: #ffffff, background color: #0a84ff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 13,
+          "targets": [
+            [
+              "#root > div > div > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "#root > div > div > div:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+              "Some page content is not contained by landmarks"
+            ],
+            [
+              "input",
+              "Some page content is not contained by landmarks"
+            ]
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "nodes": 1,
+          "targets": [
+            [
+              "div:nth-child(3) > div > div:nth-child(1) > div > div:nth-child(3)",
+              "Element should have focusable content"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "domIdle": {
+    "domNodes": 77,
+    "inlineStyledEls": 44,
+    "interactiveFocusable": 4,
+    "pointerNotKeyboardFocusable": 0,
+    "targetsUnder24px": 3,
+    "unnamedButtons": 0,
+    "textUnder11px": 3,
+    "textUnder12px": 7,
+    "minFontPx": 9,
+    "distinctFontSizes": 7,
+    "distinctColors": 16,
+    "distinctRadii": 6,
+    "liveRegions": 0
+  },
+  "focusIdle": {
+    "tabStops": 4,
+    "withoutVisibleFocus": 1,
+    "stops": [
+      {
+        "tag": "BUTTON",
+        "name": "3",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "name": "",
+        "visible": true
+      },
+      {
+        "tag": "TEXTAREA",
+        "name": "Paste your Pixieset Lightroom Copy List,",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "e.g. Tea Garden, Sarah, Wedding",
+        "visible": false
+      }
+    ]
+  },
+  "domResult": {
+    "domNodes": 135,
+    "inlineStyledEls": 93,
+    "interactiveFocusable": 6,
+    "pointerNotKeyboardFocusable": 2,
+    "targetsUnder24px": 5,
+    "unnamedButtons": 0,
+    "textUnder11px": 32,
+    "textUnder12px": 39,
+    "minFontPx": 9,
+    "distinctFontSizes": 9,
+    "distinctColors": 20,
+    "distinctRadii": 8,
+    "liveRegions": 0
+  },
+  "motion": {
+    "runningAnimationsWithReducedMotion": 1
+  }
+}

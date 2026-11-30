@@ -16,3 +16,7 @@ dist/
 
 # Personal data files (client photo lists)
 *.txt
+
+# UI build deps
+ui/node_modules/
+ui/bench/results/

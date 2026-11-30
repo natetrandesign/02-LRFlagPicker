@@ -1,0 +1,24 @@
+{
+  "name": "lr-pick-flagger-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "bench": "node bench/bench.mjs \"../LR Pick Flagger (standalone).html\" redesign",
+    "test:bridge": "python3 bench/build_desktop_html.py bench/results/desktop.html && node bench/bridge-test.mjs bench/results/desktop.html",
+    "test:keyboard": "node bench/kbd.mjs \"../LR Pick Flagger (standalone).html\""
+  },
+  "dependencies": {
+    "react": "18",
+    "react-dom": "18"
+  },
+  "devDependencies": {
+    "@types/react": "18",
+    "@types/react-dom": "18",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2"
+  }
+}
